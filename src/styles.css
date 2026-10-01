@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+
+  --color-bg: #f3f0e8;
+  --color-surface: #faf8f3;
+  --color-subtle: #e6e1d6;
+  --color-ink: #1c211e;
+  --color-muted: #5c655e;
+  --color-faint: #7a827b;
+  --color-line: #d5cfc3;
+  --color-accent: #1d6b52;
+  --color-accent-fg: #f3faf6;
+  --color-well: #121614;
+  --color-well-fg: #e7efe9;
+  --color-plate: #c5ddd0;
+  --color-miss: #8c3d32;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.6rem, 1.25rem + 1vw, 2.05rem);
+  --text-2xl: clamp(2.1rem, 1.5rem + 2vw, 3.15rem);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.press {
+  transition-property: scale, opacity, background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.press:active:not(:disabled) {
+  scale: 0.96;
+}
+
+.cell-plate {
+  color: var(--color-plate);
+  --cytosol: color-mix(in oklab, var(--color-plate) 12%, transparent);
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.cell-plate .cytosol {
+  fill: var(--cytosol);
+  stroke: none;
+}
+
+.cell-plate .line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cell-plate .ghost {
+  fill: color-mix(in oklab, currentColor 14%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.cell-plate .dot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.cell-plate g[data-id] {
+  cursor: pointer;
+}
+
+.cell-plate [data-on="true"] {
+  color: var(--color-accent-fg);
+}
+
+.range {
+  accent-color: var(--color-accent);
+  height: 44px;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:active:not(:disabled) {
+    scale: 1;
+  }
+}
