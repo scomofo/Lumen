@@ -7,17 +7,20 @@ const items: SequenceItem[] = [
   {
     id: "tca",
     title: "Citric acid cycle",
-    detail: "Acetyl-CoA is oxidized. The main harvest is NADH and FADH₂, plus CO₂, and 2 ATP.",
+    detail:
+      "Acetyl-CoA is oxidized. The main harvest is NADH and FADH₂, plus CO₂, and 2 ATP equivalents per glucose (two cycle turns).",
   },
   {
     id: "gly",
     title: "Glycolysis",
-    detail: "Glucose splits into two pyruvate. Net 2 ATP and 2 NADH. No oxygen required.",
+    detail:
+      "Glucose splits into two pyruvate. Net 2 ATP and 2 NADH per glucose. No oxygen required.",
   },
   {
     id: "ox",
     title: "Oxidative phosphorylation",
-    detail: "Electrons drive the chain. Oxygen is the final acceptor. About 28 ATP.",
+    detail:
+      "Electrons drive the chain. Oxygen is the final acceptor. About 26–28 ATP per glucose in this eukaryotic model.",
   },
   {
     id: "pyr",
@@ -107,15 +110,21 @@ export function EnergyStation() {
                 ))}
               </div>
               <p className="max-w-2xl text-sm text-muted">
-                Four dark marks are the ATP from glycolysis and the citric acid cycle. The rest is oxidative phosphorylation — about 28 more. Shuttle costs often bring a real cell nearer 30 than 32.
+                Four dark marks are the ATP from glycolysis and the citric acid cycle. The rest is
+                oxidative phosphorylation — about 28 more. Shuttle costs often bring a real cell
+                nearer 30 than 32.
               </p>
             </div>
           ) : null}
-          {checked && !right ? <p className="text-sm text-miss">One or more rooms are wrong.</p> : null}
+          {checked && !right ? (
+            <p className="text-sm text-miss">One or more rooms are wrong.</p>
+          ) : null}
         </div>
       ) : null}
       <Note>
-        Without oxygen the chain stops, because electrons have nowhere to go. The cell can ferment: pyruvate is converted so NADH becomes NAD⁺ again, and glycolysis continues at a net of 2 ATP.
+        Without oxygen the chain stops, because electrons have nowhere to go. The cell can ferment:
+        pyruvate is converted so NADH becomes NAD⁺ again, and glycolysis continues at a net of 2
+        ATP.
       </Note>
     </div>
   );

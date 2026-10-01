@@ -87,7 +87,7 @@ export const lessons: Lesson[] = [
           "attached to a rough endoplasmic reticulum",
         ],
         answer: 1,
-        why: "70S ribosomes are the prokaryotic ones. Mitochondria and chloroplasts also carry 70S ribosomes, a trace of their bacterial origin.",
+        why: "Prokaryotic ribosomes are 70S; eukaryotic cytosolic ribosomes are 80S. Chloroplast ribosomes are typically 70S, but mitochondrial ribosomes vary: mammalian mitochondrial ribosomes are 55S. S describes sedimentation behaviour, not an additive size count.",
       },
     ],
   },
@@ -168,7 +168,7 @@ export const lessons: Lesson[] = [
     title: "Energy",
     kicker: "From glucose to ATP",
     lede: "Most of the ATP you use is made in mitochondria, but the path starts in the cytosol and only ends at the inner membrane. Oxygen is the last stop for the electrons, not the fuel.",
-    body: "Glycolysis splits glucose into two pyruvate in the cytosol and nets 2 ATP, with or without oxygen. If oxygen is present, pyruvate enters the mitochondrial matrix, becomes acetyl-CoA, and the citric acid cycle harvests electrons onto NADH and FADH₂. Those electrons power the transport chain on the inner membrane. Oxygen accepts them, forming water. The proton gradient drives ATP synthase. A working total is about 30–32 ATP per glucose.",
+    body: "Glycolysis splits glucose into two pyruvate in the cytosol and nets 2 ATP, with or without oxygen. If oxygen is present, pyruvate enters the mitochondrial matrix, becomes acetyl-CoA, and the citric acid cycle harvests electrons onto NADH and FADH₂. Those electrons power the transport chain on the inner membrane. Oxygen accepts them, forming water. The proton gradient drives ATP synthase. NADH and FADH₂ carry high-energy electrons; acetyl-CoA carries a two-carbon group into the cycle. A proton gradient is a difference in hydrogen-ion concentration and electrical potential across the inner membrane. Its stored energy powers ATP synthase, the enzyme that makes ATP. In this eukaryotic model, the approximate total is 30–32 ATP per glucose.",
     questions: [
       {
         prompt: "Glycolysis",
@@ -299,7 +299,7 @@ export const organelles: Organelle[] = [
     lesson: "information",
     modes: ["animal", "plant"],
     job: "Reads mRNA and joins amino acids into a polypeptide.",
-    note: "Free ribosomes make proteins that stay in the cytosol. Bound ribosomes feed the secretory path. Ribosomes are not membrane-bound.",
+    note: "Free cytosolic ribosomes make proteins that may stay in the cytosol or be imported into the nucleus, mitochondria, or other compartments. Ribosomes attached to rough ER make many secreted and membrane proteins. Ribosomes themselves have no surrounding membrane.",
   },
   {
     id: "rer",

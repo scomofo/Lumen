@@ -41,7 +41,7 @@ function LessonPage() {
         </Link>
         <p className="mt-4 text-sm text-muted">
           Station {lesson.n}
-          {passed ? <span className="text-accent"> · Passed</span> : null}
+          {passed ? <span className="text-accent"> · Check passed</span> : null}
         </p>
         <h1 className="mt-2 font-display text-2xl text-ink">{lesson.title}</h1>
         <p className="mt-4 max-w-2xl text-lg text-ink">{lesson.lede}</p>
@@ -52,14 +52,22 @@ function LessonPage() {
         <LessonCheck lessonId={lesson.id} />
         <nav className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
           {previous ? (
-            <Link to="/lesson/$id" params={{ id: previous.id }} className="inline-flex min-h-11 items-center text-sm text-ink">
+            <Link
+              to="/lesson/$id"
+              params={{ id: previous.id }}
+              className="inline-flex min-h-11 items-center text-sm text-ink"
+            >
               {previous.n} {previous.title}
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link to="/lesson/$id" params={{ id: next.id }} className="inline-flex min-h-11 items-center text-sm text-accent">
+            <Link
+              to="/lesson/$id"
+              params={{ id: next.id }}
+              className="inline-flex min-h-11 items-center text-sm text-accent"
+            >
               {next.title}
             </Link>
           ) : (

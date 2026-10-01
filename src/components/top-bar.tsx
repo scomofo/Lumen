@@ -13,7 +13,7 @@ export function TopBar() {
       </Link>
       <p className="text-sm text-muted tabular-nums">
         <span className="text-ink">{passed}</span>
-        <span> / {lessons.length} passed</span>
+        <span> / {lessons.length} checks</span>
       </p>
     </header>
   );

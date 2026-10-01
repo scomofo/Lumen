@@ -29,7 +29,8 @@ export function DogmaStation() {
   const [peptide, setPeptide] = useState<string | null>(null);
   const [peptideChecked, setPeptideChecked] = useState(false);
 
-  const transcriptOk = checked && built.length === mrna.length && built.every((base, index) => base === mrna[index]);
+  const transcriptOk =
+    checked && built.length === mrna.length && built.every((base, index) => base === mrna[index]);
   const transcriptBad = checked && !transcriptOk;
 
   function add(base: string) {
@@ -41,7 +42,8 @@ export function DogmaStation() {
   return (
     <div className="grid gap-6">
       <p className="max-w-2xl text-muted">
-        The template strand is already written 3′ to 5′. Build the mRNA 5′ to 3′, left to right. Pair A with U, T with A, C with G, and G with C.
+        The template strand is already written 3′ to 5′. Build the mRNA 5′ to 3′, left to right.
+        Pair A with U, T with A, C with G, and G with C.
       </p>
       <div className="rounded-lg border border-line bg-surface p-4">
         <p className="text-sm text-faint">Template DNA · 3′ to 5′</p>
@@ -49,7 +51,10 @@ export function DogmaStation() {
           {chunk(template).map((codon, codonIndex) => (
             <div key={codonIndex} className="flex gap-1">
               {codon.map((base, baseIndex) => (
-                <span key={baseIndex} className="inline-flex h-10 w-8 items-center justify-center rounded-sm bg-subtle font-medium tabular-nums">
+                <span
+                  key={baseIndex}
+                  className="inline-flex h-10 w-8 items-center justify-center rounded-sm bg-subtle font-medium tabular-nums"
+                >
                   {base}
                 </span>
               ))}
@@ -101,12 +106,18 @@ export function DogmaStation() {
         >
           Delete
         </Button>
-        <Button tone="inverse" disabled={built.length !== mrna.length} onClick={() => setChecked(true)}>
+        <Button
+          tone="inverse"
+          disabled={built.length !== mrna.length}
+          onClick={() => setChecked(true)}
+        >
           Check transcript
         </Button>
       </div>
       {transcriptBad ? (
-        <p className="text-sm text-miss">A base is off. Read the template left to right and use U wherever DNA had A.</p>
+        <p className="text-sm text-miss">
+          A base is off. Read the template left to right and use U wherever DNA had A.
+        </p>
       ) : null}
       {transcriptOk ? (
         <div className="grid gap-4 border-t border-line pt-6">
@@ -159,7 +170,10 @@ export function DogmaStation() {
         </div>
       ) : null}
       <Note>
-        Real mRNA also has a cap and a poly-A tail, and in eukaryotes introns are spliced out before the ribosome sees the message. This station is only the coding stretch.
+        This station models a eukaryotic nuclear gene and shows only its coding stretch. Most mature
+        eukaryotic mRNAs have a 5′ cap and a poly-A tail; introns, when present, are spliced out.
+        These processing features are not universal to every RNA message. A codon is a group of
+        three mRNA bases read by the ribosome.
       </Note>
     </div>
   );

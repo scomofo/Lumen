@@ -22,7 +22,8 @@ function Home() {
           <p className="text-sm text-muted">Field plate</p>
           <h1 className="mt-2 font-display text-2xl text-ink">The living cell</h1>
           <p className="mt-3 max-w-2xl text-muted">
-            Seven stations, from the size of a cell to the way it divides. Read a little, then work the model. Passes stay in this browser.
+            Seven stations, from the size of a cell to the way it divides. Read a little, then work
+            the model. Knowledge checks stay marked in this browser.
           </p>
           <div className="mt-6">
             <OrganelleStation guided={false} />
@@ -54,7 +55,9 @@ function Home() {
                       <span className="block font-medium text-ink">{lesson.title}</span>
                       <span className="block text-sm text-muted">{lesson.kicker}</span>
                     </span>
-                    <span className={done ? "text-sm text-accent" : "text-sm text-faint"}>{done ? "Passed" : "Open"}</span>
+                    <span className={done ? "text-sm text-accent" : "text-sm text-faint"}>
+                      {done ? "Check passed" : "Open"}
+                    </span>
                   </Link>
                 </li>
               );
@@ -77,7 +80,11 @@ function Home() {
                 </Button>
               </div>
             ) : (
-              <button type="button" className="min-h-11 text-sm text-faint" onClick={() => setConfirming(true)}>
+              <button
+                type="button"
+                className="min-h-11 text-sm text-faint"
+                onClick={() => setConfirming(true)}
+              >
                 Clear progress
               </button>
             )}

@@ -6,13 +6,48 @@ type Bin = "pro" | "euk" | "both";
 
 const traits: { id: string; label: string; answer: Bin; why: string }[] = [
   { id: "mem", label: "Plasma membrane", answer: "both", why: "Every cell has one." },
-  { id: "ribo", label: "Ribosomes", answer: "both", why: "Both build proteins, though the ribosomes differ in size." },
-  { id: "nuc", label: "Nucleus", answer: "euk", why: "A membrane around the chromosomes is the eukaryotic plan." },
-  { id: "noid", label: "Nucleoid", answer: "pro", why: "Bacterial and archaeal DNA sits in the cytosol, in the nucleoid." },
-  { id: "mito", label: "Mitochondria", answer: "euk", why: "Membrane-bound organelles are eukaryotic." },
-  { id: "circ", label: "Circular chromosome", answer: "pro", why: "The typical bacterial chromosome is one circular DNA molecule." },
-  { id: "lin", label: "Linear chromosomes", answer: "euk", why: "Eukaryotic chromosomes are linear and wrapped on histones." },
-  { id: "pep", label: "Peptidoglycan wall", answer: "pro", why: "Typical of bacteria. Archaeal walls are different, and animal cells have none." },
+  {
+    id: "ribo",
+    label: "Ribosomes",
+    answer: "both",
+    why: "Both build proteins, though the ribosomes differ in size.",
+  },
+  {
+    id: "nuc",
+    label: "Nucleus",
+    answer: "euk",
+    why: "A membrane around the chromosomes is the eukaryotic plan.",
+  },
+  {
+    id: "noid",
+    label: "Nucleoid",
+    answer: "pro",
+    why: "Bacterial and archaeal DNA sits in the cytosol, in the nucleoid.",
+  },
+  {
+    id: "mito",
+    label: "Mitochondria",
+    answer: "euk",
+    why: "Membrane-bound organelles are eukaryotic.",
+  },
+  {
+    id: "circ",
+    label: "Typical main bacterial chromosome",
+    answer: "pro",
+    why: "The typical bacterial chromosome is one circular DNA molecule.",
+  },
+  {
+    id: "lin",
+    label: "Eukaryotic nuclear chromosomes",
+    answer: "euk",
+    why: "Eukaryotic nuclear chromosomes are linear and associated with histones. Organellar DNA is a separate comparison.",
+  },
+  {
+    id: "pep",
+    label: "Peptidoglycan wall",
+    answer: "pro",
+    why: "Typical of bacteria. Archaeal walls are different, and animal cells have none.",
+  },
 ];
 
 const bins: { id: Bin; label: string }[] = [
@@ -30,7 +65,8 @@ export function KindsStation() {
   return (
     <div className="grid gap-5">
       <p className="max-w-2xl text-muted">
-        Sort each feature. “Both” means the feature is part of the two cell plans, not that it looks identical.
+        Sort each feature. “Both” means the feature is part of the two cell plans, not that it looks
+        identical.
       </p>
       <ul className="grid gap-3">
         {traits.map((trait) => {
@@ -38,7 +74,15 @@ export function KindsStation() {
           const ok = checked && value === trait.answer;
           const bad = checked && value !== trait.answer;
           return (
-            <li key={trait.id} className={cn("rounded-lg border bg-surface p-3", ok && "border-accent", bad && "border-miss", !checked && "border-line")}>
+            <li
+              key={trait.id}
+              className={cn(
+                "rounded-lg border bg-surface p-3",
+                ok && "border-accent",
+                bad && "border-miss",
+                !checked && "border-line",
+              )}
+            >
               <p className="font-medium">{trait.label}</p>
               <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={trait.label}>
                 {bins.map((bin) => (
@@ -70,14 +114,20 @@ export function KindsStation() {
           Check placements
         </Button>
         {checked ? (
-          <p className={correctCount === traits.length ? "text-sm text-accent" : "text-sm text-miss"}>
+          <p
+            className={correctCount === traits.length ? "text-sm text-accent" : "text-sm text-miss"}
+          >
             {correctCount} / {traits.length}
-            {correctCount === traits.length ? " — the two plans are sorted." : " — adjust the ones that missed."}
+            {correctCount === traits.length
+              ? " — the two plans are sorted."
+              : " — adjust the ones that missed."}
           </p>
         ) : null}
       </div>
       <Note>
-        Archaea are prokaryotes too, but their walls are not peptidoglycan and their membranes use different lipids. “Prokaryote” here means the shared plan: no nucleus, no membrane-bound organelles.
+        Archaea are prokaryotes too, but their walls are not peptidoglycan and their membranes use
+        different lipids. “Prokaryote” here means the shared plan: no nucleus, no membrane-bound
+        organelles.
       </Note>
     </div>
   );
