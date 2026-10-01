@@ -49,8 +49,9 @@ export function LessonCheck({ lessonId }: { lessonId: string }) {
     <section className="mt-12 border-t border-line pt-8">
       <h2 className="font-display text-xl text-ink">Check</h2>
       <p className="mt-2 max-w-2xl text-sm text-muted">
-        Three questions. All three correct passes the station.
-        {already ? " You have already passed this one." : ""}
+        Three questions. All three correct passes this knowledge check; it does not assess
+        independent performance of the activity.
+        {already ? " You have already passed this check." : ""}
       </p>
 
       {finished ? (
@@ -60,7 +61,7 @@ export function LessonCheck({ lessonId }: { lessonId: string }) {
           </p>
           <p className="mt-2 text-muted">
             {correct === questions.length
-              ? "Passed. The station stays marked in this browser."
+              ? "Knowledge check passed and saved in this browser. Try the station task again without the hints to practise applying it."
               : "Not a pass yet. The plate and the bench are still there if you want another look."}
           </p>
           <Button tone="quiet" className="mt-4" onClick={retry}>
