@@ -1,0 +1,38 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Lumen",
+      "hasCanvas": false,
+      "bodyTextLen": 834,
+      "bodyTextHash": "dadffd174ac1361b512e2110cc7c8d21857ed955a0db5630d6b418a61bc6f0cc",
+      "bodyTextPrefix": "Lumen Cell biology 0 / 7 passed Field plate The living cell Seve",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Lumen",
+      "hasCanvas": false,
+      "bodyTextLen": 834,
+      "bodyTextHash": "dadffd174ac1361b512e2110cc7c8d21857ed955a0db5630d6b418a61bc6f0cc",
+      "bodyTextPrefix": "Lumen Cell biology 0 / 7 passed Field plate The living cell Seve",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": false,
+  "baselineReasons": []
+}
