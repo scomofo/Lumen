@@ -35,18 +35,22 @@ function LessonPage() {
   return (
     <div className="min-h-screen">
       <TopBar />
-      <main className="mx-auto w-full max-w-5xl px-4 pb-20 sm:px-8">
+      <main className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
         <Link to="/" className="inline-flex min-h-11 items-center text-sm text-muted">
           Atlas
         </Link>
-        <p className="mt-4 text-sm text-muted">
-          Station {lesson.n}
-          {passed ? <span className="text-accent"> · Check passed</span> : null}
-        </p>
-        <h1 className="mt-2 font-display text-2xl text-ink">{lesson.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg text-ink">{lesson.lede}</p>
-        <p className="mt-3 max-w-2xl text-muted">{lesson.body}</p>
-        <div className="mt-8">
+        <div className="lesson-header grid gap-4 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-14">
+          <div>
+            <p className="mt-4 text-sm text-muted">
+              Station {lesson.n}
+              {passed ? <span className="text-accent"> · Check passed</span> : null}
+            </p>
+            <h1 className="mt-2 font-display text-2xl text-ink">{lesson.title}</h1>
+            <p className="mt-4 max-w-2xl text-lg text-ink">{lesson.lede}</p>
+          </div>
+          <p className="mt-3 max-w-2xl text-muted lg:mt-4">{lesson.body}</p>
+        </div>
+        <div className="lesson-station">
           <Station id={lesson.id} />
         </div>
         <LessonCheck lessonId={lesson.id} />

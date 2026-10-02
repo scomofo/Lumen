@@ -1,270 +1,272 @@
 import { useId, type ReactNode } from "react";
 import { getOrganelle } from "@/lib/course";
+import {
+  CellArtDefs,
+  ChloroplastArt,
+  ERArt,
+  GolgiArt,
+  MitochondrionArt,
+  NucleusArt,
+  NucleolusArt,
+  RibosomeArt,
+} from "@/components/cell-art";
 
-type Mode = "animal" | "plant";
-
-type Props = {
-  mode: Mode;
-  selected: string | null;
-  onSelect: (id: string) => void;
-};
-
+type Props = { mode: "animal" | "plant"; selected: string | null; onSelect: (id: string) => void };
 function Part({
   id,
   selected,
   onSelect,
+  transform,
   children,
 }: {
   id: string;
   selected: string | null;
   onSelect: (id: string) => void;
+  transform?: string;
   children: ReactNode;
 }) {
+  const name = getOrganelle(id)?.name ?? id;
   return (
-    <g data-id={id} data-on={selected === id ? "true" : "false"} onClick={() => onSelect(id)}>
-      <title>{getOrganelle(id)?.name ?? id}</title>
+    <g
+      className="cell-part"
+      data-id={id}
+      data-on={selected === id}
+      transform={transform}
+      role="button"
+      tabIndex={0}
+      aria-label={name}
+      aria-pressed={selected === id}
+      onClick={() => onSelect(id)}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          onSelect(id);
+        }
+      }}
+    >
+      <title>{name}</title>
       {children}
     </g>
   );
 }
-
 export function CellPlate({ mode, selected, onSelect }: Props) {
   const id = useId();
   const plant = mode === "plant";
-
+  const nucleus = plant ? [294, 268] : [352, 286];
+  const animalBoundary =
+    "M151 204C180 91 301 59 412 80C510 42 726 80 794 177C872 276 795 401 697 461C586 544 377 528 246 465C128 425 96 296 151 204Z";
+  const plantBoundary =
+    "M180 69H775Q854 69 854 147V452Q854 527 776 527H181Q105 527 105 451V148Q105 69 180 69Z";
+  const boundary = plant ? plantBoundary : animalBoundary;
+  const part = { selected, onSelect };
   return (
     <svg
-      viewBox="0 0 760 520"
-      className="cell-plate h-auto w-full"
-      role="img"
-      aria-label={`${plant ? "Plant" : "Animal"} cell schematic; choose a structure using the buttons below`}
+      viewBox="0 0 960 610"
+      className="cell-plate"
+      role="group"
+      aria-label={`Interactive ${mode} cell illustration; select structures by click or keyboard`}
     >
+      <CellArtDefs id={id} />
       <defs>
-        <radialGradient id={`${id}-cytosol`} cx="35%" cy="32%" r="75%">
-          <stop stopColor="var(--color-plate)" stopOpacity="0.22" />
-          <stop offset="1" stopColor="var(--color-plate)" stopOpacity="0.04" />
-        </radialGradient>
-        <pattern id={`${id}-field`} width="24" height="24" patternUnits="userSpaceOnUse">
-          <circle cx="12" cy="12" r="0.7" fill="var(--color-plate)" opacity="0.12" />
-        </pattern>
+        <clipPath id={`${id}-cell`}>
+          <path d={boundary} />
+        </clipPath>
       </defs>
-      <rect width="760" height="520" fill={`url(#${id}-field)`} pointerEvents="none" />
+      <ellipse cx="480" cy="535" rx="312" ry="22" fill="var(--color-well)" opacity=".45" />
       {plant ? (
-        <>
-          <rect fill={`url(#${id}-cytosol)`} x="78" y="58" width="604" height="404" rx="28" />
-          <Part id="wall" selected={selected} onSelect={onSelect}>
-            <rect
-              x="62"
-              y="42"
-              width="636"
-              height="436"
-              rx="36"
-              fill="none"
-              stroke="transparent"
-              strokeWidth="22"
-              pointerEvents="stroke"
-            />
-            <rect
-              className="line"
-              x="62"
-              y="42"
-              width="636"
-              height="436"
-              rx="36"
-              pointerEvents="none"
-            />
-            <rect
-              className="wall-band"
-              x="69"
-              y="49"
-              width="622"
-              height="422"
-              rx="32"
-              pointerEvents="none"
-            />
-          </Part>
-          <Part id="membrane" selected={selected} onSelect={onSelect}>
-            <rect
-              x="78"
-              y="58"
-              width="604"
-              height="404"
-              rx="28"
-              fill="none"
-              stroke="transparent"
-              strokeWidth="18"
-              pointerEvents="stroke"
-            />
-            <rect
-              className="line"
-              x="78"
-              y="58"
-              width="604"
-              height="404"
-              rx="28"
-              pointerEvents="none"
-            />
-          </Part>
-        </>
-      ) : (
-        <>
-          <ellipse fill={`url(#${id}-cytosol)`} cx="380" cy="260" rx="292" ry="196" />
-          <Part id="membrane" selected={selected} onSelect={onSelect}>
-            <ellipse
-              cx="380"
-              cy="260"
-              rx="292"
-              ry="196"
-              fill="none"
-              stroke="transparent"
-              strokeWidth="22"
-              pointerEvents="stroke"
-            />
-            <ellipse className="line" cx="380" cy="260" rx="292" ry="196" pointerEvents="none" />
-            <ellipse
-              className="membrane-inner"
-              cx="380"
-              cy="260"
-              rx="286"
-              ry="190"
-              pointerEvents="none"
-            />
-          </Part>
-        </>
-      )}
-
-      <Part id="cytoskeleton" selected={selected} onSelect={onSelect}>
-        <rect x="370" y="392" width="160" height="46" fill="transparent" />
-        <path className="line" d="M370 400 C430 376, 466 432, 550 402" />
-        <path className="line" d="M376 414 C436 392, 470 440, 534 416" />
-        <path className="line" d="M382 428 C440 410, 474 450, 516 432" />
-      </Part>
-
-      {plant ? (
-        <Part id="vacuole" selected={selected} onSelect={onSelect}>
-          <ellipse className="ghost" cx="545" cy="330" rx="108" ry="70" />
+        <Part id="wall" {...part}>
+          <path d={plantBoundary} fill="none" stroke="var(--bio-green-edge)" strokeWidth="32" />
+          <path d={plantBoundary} fill="none" stroke="var(--bio-green)" strokeWidth="23" />
+          <path
+            d={plantBoundary}
+            fill="none"
+            stroke="var(--bio-green-light)"
+            strokeWidth="2"
+            strokeDasharray="3 11"
+          />
         </Part>
       ) : null}
-
-      <Part id="ser" selected={selected} onSelect={onSelect}>
-        <rect x="130" y="118" width="180" height="70" fill="transparent" />
-        <path className="line" d="M140 140 C 190 112, 230 162, 290 136" />
-        <path className="line" d="M148 160 C 198 136, 238 180, 298 156" />
-      </Part>
-
-      <Part id="nucleus" selected={selected} onSelect={onSelect}>
-        <circle className="ghost" cx="268" cy="252" r="78" />
-        <circle className="line" cx="268" cy="252" r="70" />
-        <g className="chromatin" pointerEvents="none">
-          <path d="M224 232 C212 216, 240 204, 252 223 S258 255, 238 262 S215 287, 242 299" />
-          <path d="M306 274 C328 263, 310 299, 279 299 S257 279, 274 275" />
-          <path d="M261 195 C279 203, 277 220, 258 223" />
-        </g>
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-          <path
-            key={angle}
-            d="M264 176H272"
-            transform={`rotate(${angle} 268 252)`}
-            className="nuclear-pore"
-            pointerEvents="none"
-          />
-        ))}
-      </Part>
-
-      <Part id="nucleolus" selected={selected} onSelect={onSelect}>
-        <circle className="dot" cx="292" cy="238" r="18" opacity="0.85" />
-      </Part>
-
-      <Part id="rer" selected={selected} onSelect={onSelect}>
-        <rect x="150" y="300" width="200" height="80" fill="transparent" />
-        <path className="line" d="M160 328 C 210 300, 250 356, 330 328" />
-        <path className="line" d="M154 350 C 214 324, 258 378, 338 348" />
-        {[
-          [176, 322],
-          [214, 312],
-          [258, 334],
-          [300, 322],
-          [188, 356],
-          [236, 362],
-          [286, 356],
-        ].map(([x, y]) => (
-          <circle key={`${x}-${y}`} className="dot" cx={x} cy={y} r="3.2" />
-        ))}
-      </Part>
-
-      <Part id="ribosome" selected={selected} onSelect={onSelect}>
-        <circle cx="430" cy="168" r="28" fill="transparent" />
-        {[
-          [418, 158],
-          [436, 154],
-          [448, 168],
-          [426, 174],
-          [442, 182],
-        ].map(([x, y]) => (
-          <circle key={`${x}-${y}`} className="dot" cx={x} cy={y} r="4.2" />
-        ))}
-      </Part>
-
-      <Part id="golgi" selected={selected} onSelect={onSelect}>
-        <rect x="430" y="196" width="120" height="100" fill="transparent" />
-        <g transform="translate(488 246)">
-          <path className="cisterna" d="M-46 -28 C -8 -42, 22 -36, 50 -20" />
-          <path className="cisterna" d="M-42 -12 C -6 -24, 24 -18, 46 -4" />
-          <path className="cisterna" d="M-38 4 C -4 -6, 26 0, 42 12" />
-          <path className="cisterna" d="M-34 18 C -2 10, 24 16, 38 26" />
-          <circle className="ghost" cx="60" cy="4" r="5" />
-          <circle className="ghost" cx="50" cy="30" r="4" />
-        </g>
-      </Part>
-
-      <Part id="mitochondrion" selected={selected} onSelect={onSelect}>
-        <g transform="translate(575 168) rotate(-16)">
-          <ellipse className="ghost" cx="0" cy="0" rx="48" ry="18" />
-          <ellipse className="membrane-inner" rx="43" ry="13" />
-          <path
-            className="crista"
-            d="M-32 -8 L-24 6 L-16 -7 L-8 8 L0 -8 L8 7 L16 -7 L24 6 L31 -7"
-          />
-        </g>
-        {plant ? null : (
-          <g transform="translate(548 360) rotate(24)">
-            <ellipse className="ghost" cx="0" cy="0" rx="42" ry="16" />
-            <ellipse className="membrane-inner" rx="37" ry="11" />
-            <path className="crista" d="M-26 -6 L-18 6 L-10 -6 L-2 7 L6 -7 L14 6 L22 -5" />
+      <path d={boundary} fill={`url(#${id}-fluid)`} stroke="var(--bio-boundary)" strokeWidth="3" />
+      <path d={boundary} fill={`url(#${id}-grain)`} pointerEvents="none" />
+      <g clipPath={`url(#${id}-cell)`}>
+        <Part id="cytoskeleton" {...part}>
+          <g fill="none" stroke="var(--bio-teal)" strokeWidth="2.5" opacity=".4">
+            <path d="M145 269C289 175 552 423 807 360M168 433C321 344 622 142 819 221M218 122C335 222 638 192 774 467M138 331C312 454 516 403 838 276" />
           </g>
-        )}
-      </Part>
-
-      {plant ? (
-        <Part id="chloroplast" selected={selected} onSelect={onSelect}>
-          <g transform="translate(176 400)">
-            <ellipse className="ghost" cx="0" cy="0" rx="58" ry="26" />
-            <path className="line" d="M-34 -8 H-8 M-34 0 H-8 M-34 8 H-8" />
-            <path className="line" d="M10 -8 H36 M10 0 H36 M10 8 H36" />
-          </g>
+          <path d="M191 453Q253 413 341 474" fill="none" stroke="transparent" strokeWidth="18" />
         </Part>
-      ) : (
-        <>
-          <Part id="lysosome" selected={selected} onSelect={onSelect}>
-            <circle className="ghost" cx="168" cy="400" r="20" />
-            <circle className="dot" cx="162" cy="396" r="2.4" />
-            <circle className="dot" cx="174" cy="404" r="2.2" />
-          </Part>
-          <Part id="centriole" selected={selected} onSelect={onSelect}>
-            <circle cx="196" cy="150" r="26" fill="transparent" />
-            <rect
-              className="ghost"
-              x="176"
-              y="146"
-              width="34"
-              height="11"
-              rx="3"
-              transform="rotate(-28 193 151)"
+        {plant ? (
+          <Part id="vacuole" {...part}>
+            <path
+              d="M499 143C626 97 790 154 801 266C826 374 747 457 617 465C487 475 396 406 399 282C400 211 431 167 499 143Z"
+              fill={`url(#${id}-water)`}
+              stroke="var(--bio-water-edge)"
+              strokeWidth="4"
             />
-            <rect className="ghost" x="190" y="132" width="11" height="34" rx="3" />
+            <path d="M472 180C532 132 682 133 745 197" className="art-highlight" strokeWidth="5" />
+            <text
+              x="599"
+              y="301"
+              className="vacuole-label"
+              textAnchor="middle"
+              pointerEvents="none"
+            >
+              Central vacuole
+            </text>
+            <text x="599" y="323" className="vacuole-note" textAnchor="middle" pointerEvents="none">
+              water &amp; dissolved solutes
+            </text>
           </Part>
-        </>
-      )}
+        ) : null}
+        <Part
+          id="ser"
+          {...part}
+          transform={
+            plant ? "translate(285 139) scale(.85)" : "translate(505 167) rotate(-17) scale(.82)"
+          }
+        >
+          <rect x="-97" y="-55" width="194" height="114" fill="transparent" />
+          <ERArt id={id} />
+        </Part>
+        <Part
+          id="rer"
+          {...part}
+          transform={
+            plant
+              ? "translate(291 390) rotate(-9) scale(.87)"
+              : "translate(375 411) rotate(-12) scale(.94)"
+          }
+        >
+          <rect x="-97" y="-45" width="194" height="100" fill="transparent" />
+          <ERArt id={id} rough />
+        </Part>
+        <Part id="nucleus" {...part} transform={`translate(${nucleus[0]} ${nucleus[1]})`}>
+          <NucleusArt id={id} nucleolus={false} />
+        </Part>
+        <Part id="nucleolus" {...part} transform={`translate(${nucleus[0]} ${nucleus[1]})`}>
+          <NucleolusArt id={id} />
+        </Part>
+        <Part
+          id="golgi"
+          {...part}
+          transform={plant ? "translate(480 476) scale(.72)" : "translate(634 297) rotate(12)"}
+        >
+          <rect x="-80" y="-57" width="166" height="113" fill="transparent" />
+          <GolgiArt id={id} />
+        </Part>
+        <Part id="mitochondrion" {...part}>
+          <g
+            transform={
+              plant
+                ? "translate(714 116) rotate(12) scale(.77)"
+                : "translate(227 190) rotate(-32) scale(.86)"
+            }
+          >
+            <MitochondrionArt id={id} />
+          </g>
+          {!plant ? (
+            <g transform="translate(657 419) rotate(-18) scale(.85)">
+              <MitochondrionArt id={id} />
+            </g>
+          ) : null}
+        </Part>
+        <Part id="ribosome" {...part}>
+          <circle cx={plant ? 431 : 625} cy={plant ? 119 : 162} r="37" fill="transparent" />
+          {(plant
+            ? [
+                [414, 109],
+                [443, 126],
+                [453, 104],
+                [414, 140],
+              ]
+            : [
+                [604, 155],
+                [638, 145],
+                [622, 184],
+                [660, 175],
+                [584, 177],
+              ]
+          ).map(([x, y]) => (
+            <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(.62)`}>
+              <RibosomeArt id={id} />
+            </g>
+          ))}
+        </Part>
+        {plant ? (
+          <Part id="chloroplast" {...part}>
+            <g transform="translate(197 445) rotate(-24) scale(.81)">
+              <ChloroplastArt id={id} />
+            </g>
+            <g transform="translate(719 481) rotate(10) scale(.88)">
+              <ChloroplastArt id={id} />
+            </g>
+          </Part>
+        ) : (
+          <>
+            <Part id="lysosome" {...part} transform="translate(235 376)">
+              <circle
+                r="30"
+                fill={`url(#${id}-coral)`}
+                stroke="var(--bio-coral-edge)"
+                strokeWidth="2.5"
+              />
+              <path d="M-19-12Q-5-28 12-17" className="art-highlight" strokeWidth="3" />
+              {[
+                [-10, 1],
+                [3, 12],
+                [12, -4],
+                [-9, -11],
+              ].map(([x, y]) => (
+                <circle key={x + y} cx={x} cy={y} r="4" fill="var(--bio-coral-edge)" opacity=".6" />
+              ))}
+            </Part>
+            <Part id="centriole" {...part} transform="translate(507 350) rotate(-22)">
+              <rect
+                x="-36"
+                y="-15"
+                width="47"
+                height="23"
+                rx="6"
+                fill={`url(#${id}-blue)`}
+                stroke="var(--bio-blue-edge)"
+                strokeWidth="2"
+              />
+              <rect
+                x="13"
+                y="-25"
+                width="21"
+                height="49"
+                rx="6"
+                fill={`url(#${id}-blue)`}
+                stroke="var(--bio-blue-edge)"
+                strokeWidth="2"
+              />
+              <path
+                d="M-30-8H5M-30 0H5M19-19V18M27-19V18"
+                stroke="var(--bio-blue-light)"
+                strokeWidth="2"
+              />
+            </Part>
+          </>
+        )}
+      </g>
+      <Part id="membrane" {...part}>
+        <path d={boundary} fill="none" stroke="transparent" strokeWidth="19" />
+        <path d={boundary} fill="none" stroke="var(--bio-boundary)" strokeWidth="5" />
+        <path d={boundary} fill="none" stroke="var(--bio-fluid-light)" strokeWidth="1.5" />
+      </Part>
+      <g className="plate-key" aria-hidden="true">
+        <text x="26" y="35">
+          {plant ? "02 / PLANT CELL" : "01 / ANIMAL CELL"}
+        </text>
+        <path d="M26 48H126M26 48V65M934 48H834M934 48V65M26 565V547M26 565H126M934 565V547M934 565H834" />
+        <text x="934" y="35" textAnchor="end">
+          ILLUSTRATED CUTAWAY
+        </text>
+        <text x="26" y="594">
+          COLOR IDENTIFIES STRUCTURE · NOT TO SCALE
+        </text>
+      </g>
     </svg>
   );
 }

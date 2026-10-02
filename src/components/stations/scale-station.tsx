@@ -1,3 +1,4 @@
+import { ScalePortrait } from "@/components/lesson-figures";
 import { useState } from "react";
 import { scales, shorterThanYou } from "@/lib/course";
 
@@ -12,11 +13,31 @@ export function ScaleStation() {
   return (
     <div className="grid gap-6">
       <div className="rounded-lg bg-well px-5 py-6 text-well-fg sm:px-8">
-        <p className="text-sm text-plate">{current.label}</p>
-        <p className="mt-2 font-display text-2xl tabular-nums">{current.size}</p>
-        <p className="mt-3 max-w-xl text-well-fg">{shorterThanYou(current.meters)}</p>
-        <p className="mt-2 max-w-xl text-sm text-plate">{current.note}</p>
+        <div className="grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_18rem]">
+          <div>
+            <p className="text-sm text-plate">{current.label}</p>
+            <p className="mt-2 font-display text-2xl tabular-nums">{current.size}</p>
+            <p className="mt-3 max-w-xl text-well-fg">{shorterThanYou(current.meters)}</p>
+            <p className="mt-2 max-w-xl text-sm text-plate">{current.note}</p>
+          </div>
+          <div className="rounded-lg bg-surface">
+            <ScalePortrait kind={current.id} />
+            <p className="px-3 pb-3 text-center text-xs text-muted">
+              Illustrations independently enlarged
+            </p>
+          </div>
+        </div>
         <div className="relative mt-8 h-2 rounded-full bg-plate/25">
+          {[-8, -7, -6, -5, -4, -3, -2, -1, 0].map((power) => (
+            <span
+              key={power}
+              className="absolute top-1/2 h-4 w-px bg-plate/50"
+              style={{
+                left: `${((power - minLog) / (maxLog - minLog)) * 100}%`,
+                transform: "translateY(-50%)",
+              }}
+            />
+          ))}
           <div
             className="absolute top-1/2 h-4 w-4 rounded-full bg-accent-fg"
             style={{ left: `${pos}%`, transform: "translate(-50%, -50%)" }}
