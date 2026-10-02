@@ -1,3 +1,4 @@
+import { EnergyFigure } from "@/components/lesson-figures";
 import { useState } from "react";
 import { SequenceTask, type SequenceItem } from "@/components/sequence-task";
 import { Button, Note } from "@/components/ui";
@@ -55,6 +56,7 @@ export function EnergyStation() {
 
   return (
     <div className="grid gap-8">
+      <EnergyFigure />
       <SequenceTask
         prompt="Put respiration in order. The pool is scrambled. Select a stage, then tap the step that should hold it."
         items={items}

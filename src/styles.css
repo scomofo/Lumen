@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-display: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
 
@@ -17,6 +17,28 @@
   --color-well-fg: #e7efe9;
   --color-plate: #c5ddd0;
   --color-miss: #8c3d32;
+
+  --bio-fluid-light: #e3f0df;
+  --bio-fluid: #aac9b0;
+  --bio-boundary: #4d7869;
+  --bio-blue-light: #c5d9eb;
+  --bio-blue: #6f95b8;
+  --bio-blue-edge: #345a80;
+  --bio-teal-light: #bbe6d8;
+  --bio-teal: #4c9b91;
+  --bio-teal-edge: #28645f;
+  --bio-coral-light: #f7c7a7;
+  --bio-coral: #d98064;
+  --bio-coral-edge: #9e4b40;
+  --bio-gold-light: #f9df9a;
+  --bio-gold: #d7ab55;
+  --bio-gold-edge: #95672e;
+  --bio-green-light: #d0e8a9;
+  --bio-green: #83b772;
+  --bio-green-edge: #386b48;
+  --bio-water-light: #d5edf0;
+  --bio-water: #9ac8ca;
+  --bio-water-edge: #4d8d97;
 
   --radius-xs: 6px;
   --radius-sm: 10px;
@@ -91,84 +113,12 @@
 
 .cell-plate {
   color: var(--color-plate);
-  --cytosol: color-mix(in oklab, var(--color-plate) 12%, transparent);
   display: block;
   width: 100%;
   max-width: 100%;
   height: auto;
 }
 
-.cell-plate .cytosol {
-  fill: var(--cytosol);
-  stroke: none;
-}
-
-.cell-plate .line {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cell-plate .ghost {
-  fill: color-mix(in oklab, currentColor 20%, transparent);
-  stroke: currentColor;
-  stroke-width: 1.75;
-}
-
-.cell-plate .dot {
-  fill: currentColor;
-  stroke: none;
-}
-
-.cell-plate g[data-id] {
-  cursor: pointer;
-  transition:
-    color 180ms ease,
-    filter 180ms ease;
-}
-
-.cell-plate [data-on="true"] {
-  color: var(--color-accent-fg);
-  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-plate) 25%, transparent));
-}
-.cell-plate .membrane-inner {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1;
-  opacity: 0.5;
-}
-.cell-plate .wall-band {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 6;
-  opacity: 0.2;
-}
-.cell-plate .chromatin {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  opacity: 0.38;
-  stroke-linecap: round;
-}
-.cell-plate .nuclear-pore {
-  stroke: var(--color-well);
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-.cell-plate .cisterna {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 5;
-  stroke-linecap: round;
-}
-.cell-plate .crista {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-}
 .specimen-detail {
   animation: specimen-reveal 220ms ease-out;
 }
@@ -184,8 +134,7 @@
   color: var(--color-accent);
 }
 .phase-glyph .cell-envelope {
-  fill: color-mix(in srgb, var(--color-plate) 30%, transparent);
-  stroke: var(--color-accent);
+  stroke: var(--bio-boundary);
 }
 .phase-glyph .spindle {
   fill: none;
@@ -196,12 +145,6 @@
 .membrane-plate {
   color: var(--color-plate);
 }
-.membrane-plate .lipid-tail {
-  stroke: var(--color-plate);
-  stroke-width: 2;
-  stroke-linecap: round;
-  opacity: 0.6;
-}
 
 .range {
   accent-color: var(--color-accent);
@@ -209,8 +152,209 @@
   width: 100%;
 }
 
+.specimen-panel {
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(ellipse at 45% 40%, #24382f, var(--color-well) 78%);
+  color: var(--color-well-fg);
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+.specimen-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0;
+}
+.specimen-caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-plate);
+}
+.cell-plate .organelle-art,
+.science-figure .organelle-art {
+  filter: drop-shadow(0 3px 2px color-mix(in srgb, var(--color-well) 20%, transparent));
+}
+.art-highlight {
+  fill: none;
+  stroke: var(--color-accent-fg);
+  stroke-linecap: round;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.cell-plate .cell-part {
+  outline-offset: 5px;
+  transition:
+    filter 180ms ease,
+    opacity 180ms ease;
+}
+.cell-plate .cell-part:hover,
+.cell-plate .cell-part:focus-visible,
+.cell-plate .cell-part[data-on="true"] {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--color-accent-fg) 65%, transparent));
+}
+.cell-plate .cell-part:focus-visible {
+  outline: 2px solid var(--color-accent-fg);
+}
+.plate-key {
+  fill: var(--color-plate);
+  font-size: 12px;
+  letter-spacing: 1.6px;
+  opacity: 0.72;
+}
+.plate-key path {
+  stroke: var(--color-plate);
+  stroke-width: 1;
+  fill: none;
+  opacity: 0.4;
+}
+.vacuole-label {
+  fill: var(--bio-water-edge);
+  font-size: 20px;
+  font-weight: 600;
+}
+.vacuole-note {
+  fill: var(--bio-water-edge);
+  font-size: 12px;
+}
+.structure-picker {
+  padding: 1rem 1.5rem 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-plate) 16%, transparent);
+}
+.structure-picker button {
+  border-color: color-mix(in srgb, var(--color-plate) 28%, transparent);
+}
+.structure-detail {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+.structure-detail h3 {
+  font-size: var(--text-xl);
+}
+.structure-detail-mark {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  height: 5rem;
+  background: var(--color-subtle);
+}
+.science-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.figure-panel {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.figure-panel figcaption {
+  border-top: 1px solid var(--color-line);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.figure-label {
+  fill: var(--color-ink);
+  font: 500 15px var(--font-sans);
+}
+.figure-small {
+  fill: var(--color-muted);
+  font: 12px var(--font-sans);
+}
+.figure-leader {
+  fill: none;
+  stroke: var(--color-faint);
+  stroke-width: 1.2;
+}
+.figure-flow {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.membrane-label {
+  fill: var(--color-well-fg);
+  font: 500 15px var(--font-sans);
+}
+.membrane-small {
+  fill: var(--color-plate);
+  font: 12px var(--font-sans);
+}
+.station-link {
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+  border-radius: var(--radius-sm);
+}
+.station-link:hover {
+  background: var(--color-surface);
+  transform: translateX(3px);
+}
+.lesson-header {
+  border-bottom: 1px solid var(--color-line);
+  padding-bottom: 2rem;
+}
+.lesson-station {
+  padding-top: 2rem;
+}
+.sequence-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 0.75rem;
+}
+.phase-preview {
+  display: grid;
+  justify-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  padding: 0.75rem 0.5rem;
+}
+.phase-preview .phase-glyph {
+  width: 96px;
+  height: 96px;
+}
+.phase-preview span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.phase-preview[aria-pressed="true"] {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+.base-tile[data-base="A"] {
+  background: color-mix(in srgb, var(--bio-gold) 28%, var(--color-surface));
+  border-color: var(--bio-gold-edge);
+  color: var(--bio-gold-edge);
+}
+.base-tile[data-base="U"],
+.base-tile[data-base="T"] {
+  background: color-mix(in srgb, var(--bio-green) 24%, var(--color-surface));
+  border-color: var(--bio-green-edge);
+  color: var(--bio-green-edge);
+}
+.base-tile[data-base="G"] {
+  background: color-mix(in srgb, var(--bio-blue) 24%, var(--color-surface));
+  border-color: var(--bio-blue-edge);
+  color: var(--bio-blue-edge);
+}
+.base-tile[data-base="C"] {
+  background: color-mix(in srgb, var(--bio-coral) 24%, var(--color-surface));
+  border-color: var(--bio-coral-edge);
+  color: var(--bio-coral-edge);
+}
 @media (prefers-reduced-motion: reduce) {
-  .cell-plate g[data-id],
+  .cell-plate .cell-part,
+  .station-link,
   .press {
     transition: none;
   }

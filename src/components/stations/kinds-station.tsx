@@ -1,3 +1,4 @@
+import { CellPlansFigure } from "@/components/lesson-figures";
 import { useState } from "react";
 import { Button, Note } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -64,11 +65,12 @@ export function KindsStation() {
 
   return (
     <div className="grid gap-5">
+      <CellPlansFigure />
       <p className="max-w-2xl text-muted">
         Sort each feature. “Both” means the feature is part of the two cell plans, not that it looks
         identical.
       </p>
-      <ul className="grid gap-3">
+      <ul className="grid gap-3 md:grid-cols-2">
         {traits.map((trait) => {
           const value = placed[trait.id] ?? null;
           const ok = checked && value === trait.answer;

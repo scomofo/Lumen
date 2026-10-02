@@ -70,7 +70,11 @@ export function SequenceTask({ prompt, items, answer, render, onCorrect }: Props
                 <span className="min-w-0">
                   <span className="block font-medium">{item ? item.title : "Empty step"}</span>
                   <span className="block text-sm text-muted">
-                    {item ? item.detail : picked ? "Place the selected stage" : "Select a stage below, then tap here"}
+                    {item
+                      ? item.detail
+                      : picked
+                        ? "Place the selected stage"
+                        : "Select a stage below, then tap here"}
                   </span>
                 </span>
               </button>
@@ -78,7 +82,7 @@ export function SequenceTask({ prompt, items, answer, render, onCorrect }: Props
           );
         })}
       </ol>
-      <div className="flex flex-wrap gap-2">
+      <div className={render ? "sequence-gallery" : "flex flex-wrap gap-2"}>
         {items.map((item) => (
           <button
             key={item.id}
@@ -87,11 +91,14 @@ export function SequenceTask({ prompt, items, answer, render, onCorrect }: Props
             disabled={used.has(item.id)}
             onClick={() => setPicked((current) => (current === item.id ? null : item.id))}
             className={cn(
-              "press min-h-11 rounded-full border px-3 text-sm disabled:opacity-35",
+              render
+                ? "phase-preview press text-sm disabled:opacity-35"
+                : "press min-h-11 rounded-full border px-3 text-sm disabled:opacity-35",
               picked === item.id ? "border-ink bg-ink text-bg" : "border-line bg-surface text-ink",
             )}
           >
-            {item.title}
+            {render ? render(item.id) : null}
+            <span>{item.title}</span>
           </button>
         ))}
       </div>
@@ -111,7 +118,9 @@ export function SequenceTask({ prompt, items, answer, render, onCorrect }: Props
         </Button>
         {checked ? (
           <p className={correct ? "text-sm text-accent" : "text-sm text-miss"}>
-            {correct ? "That order is right." : "Not yet. Read each line and try the sequence again."}
+            {correct
+              ? "That order is right."
+              : "Not yet. Read each line and try the sequence again."}
           </p>
         ) : null}
       </div>
