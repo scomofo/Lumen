@@ -1,3 +1,4 @@
+import { InformationFigure } from "@/components/lesson-figures";
 import { useState } from "react";
 import { Button, Note } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -41,6 +42,7 @@ export function DogmaStation() {
 
   return (
     <div className="grid gap-6">
+      <InformationFigure />
       <p className="max-w-2xl text-muted">
         The template strand is already written 3′ to 5′. Build the mRNA 5′ to 3′, left to right.
         Pair A with U, T with A, C with G, and G with C.
@@ -53,7 +55,8 @@ export function DogmaStation() {
               {codon.map((base, baseIndex) => (
                 <span
                   key={baseIndex}
-                  className="inline-flex h-10 w-8 items-center justify-center rounded-sm bg-subtle font-medium tabular-nums"
+                  data-base={base}
+                  className="base-tile inline-flex h-10 w-8 items-center justify-center rounded-sm border bg-subtle font-medium tabular-nums"
                 >
                   {base}
                 </span>
@@ -71,8 +74,9 @@ export function DogmaStation() {
                 return (
                   <span
                     key={baseIndex}
+                    data-base={base}
                     className={cn(
-                      "inline-flex h-10 w-8 items-center justify-center rounded-sm border font-medium tabular-nums",
+                      "base-tile inline-flex h-10 w-8 items-center justify-center rounded-sm border font-medium tabular-nums",
                       base === "" ? "border-line text-faint" : "border-ink",
                       wrong && "border-miss text-miss",
                       transcriptOk && "border-accent text-accent",
@@ -92,7 +96,8 @@ export function DogmaStation() {
             key={base}
             type="button"
             onClick={() => add(base)}
-            className="press h-11 w-11 rounded-sm bg-ink text-bg font-medium"
+            data-base={base}
+            className="base-tile press h-11 w-11 rounded-sm border bg-ink text-bg font-medium"
           >
             {base}
           </button>
