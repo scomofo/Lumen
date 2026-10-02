@@ -1,4 +1,5 @@
 import { MembranePlate } from "@/components/membrane-plate";
+import { TransportLab } from "@/components/stations/transport-lab";
 import { useState } from "react";
 import { Button, Chip, Note } from "@/components/ui";
 import { cn } from "@/lib/cn";
@@ -30,6 +31,8 @@ export function MembraneStation() {
           </Chip>
         </div>
       </div>
+
+      <TransportLab />
 
       <div className="grid gap-3 md:grid-cols-2">
         <p className="max-w-2xl text-muted md:col-span-2">

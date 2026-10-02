@@ -407,6 +407,13 @@ export const scales = [
     note: "An organ: tissue built from many cells working as one piece.",
   },
   {
+    id: "ant",
+    label: "Ant",
+    size: "5 mm",
+    meters: 5e-3,
+    note: "A small animal: millions of cells acting together. You are about 340 ants tall.",
+  },
+  {
     id: "egg",
     label: "Human egg",
     size: "100 μm",

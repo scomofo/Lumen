@@ -404,6 +404,23 @@ export function ScalePortrait({ kind }: { kind: string }) {
             />
           </>
         ) : null}
+        {kind === "ant" ? (
+          <g stroke="var(--bio-coral-edge)" strokeWidth="4" fill="var(--bio-coral)">
+            <ellipse cx="-52" cy="10" rx="34" ry="26" />
+            <ellipse cx="8" cy="2" rx="26" ry="20" />
+            <circle cx="58" cy="-12" r="20" />
+            <path
+              d="M70-26L92-52M48-28L58-56"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <g strokeLinecap="round">
+              <path d="M-64 30L-84 78M-40 32L-52 80M-16 30L-22 78" fill="none" />
+              <path d="M-4 28L4 76M20 26L32 74M-72-12L-104-30M-64-20L-100-46" fill="none" />
+            </g>
+            <circle cx="64" cy="-16" r="4" fill="var(--bio-coral-edge)" stroke="none" />
+          </g>
+        ) : null}
       </g>
     </svg>
   );

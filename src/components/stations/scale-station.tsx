@@ -5,10 +5,24 @@ import { scales, shorterThanYou } from "@/lib/course";
 const minLog = Math.log10(scales[scales.length - 1].meters);
 const maxLog = Math.log10(scales[0].meters);
 
+function nearestIndex(logPos: number) {
+  let best = 0;
+  let bestDist = Infinity;
+  scales.forEach((stop, i) => {
+    const dist = Math.abs(Math.log10(stop.meters) - logPos);
+    if (dist < bestDist) {
+      bestDist = dist;
+      best = i;
+    }
+  });
+  return best;
+}
+
 export function ScaleStation() {
-  const [index, setIndex] = useState(3);
+  const [logPos, setLogPos] = useState(() => Math.log10(scales[3].meters));
+  const index = nearestIndex(logPos);
   const current = scales[index];
-  const pos = ((Math.log10(current.meters) - minLog) / (maxLog - minLog)) * 100;
+  const pos = ((logPos - minLog) / (maxLog - minLog)) * 100;
 
   return (
     <div className="grid gap-6">
@@ -50,32 +64,32 @@ export function ScaleStation() {
         </div>
       </div>
       <label className="grid gap-2 text-sm text-muted">
-        Drag the ruler
+        Zoom the ruler
         <input
           className="range"
           type="range"
-          min={0}
-          max={scales.length - 1}
-          step={1}
-          value={scales.length - 1 - index}
-          onChange={(event) => setIndex(scales.length - 1 - Number(event.target.value))}
+          min={minLog}
+          max={maxLog}
+          step={0.01}
+          value={logPos}
+          onChange={(event) => setLogPos(Number(event.target.value))}
           aria-valuetext={`${current.label}, ${current.size}`}
         />
       </label>
       <div className="flex flex-wrap gap-2">
-        {scales.map((scale, scaleIndex) => (
+        {scales.map((stop, stopIndex) => (
           <button
-            key={scale.id}
+            key={stop.id}
             type="button"
-            aria-pressed={scaleIndex === index}
-            onClick={() => setIndex(scaleIndex)}
+            aria-pressed={stopIndex === index}
+            onClick={() => setLogPos(Math.log10(stop.meters))}
             className={
-              scaleIndex === index
+              stopIndex === index
                 ? "press min-h-11 rounded-full bg-ink px-3 text-sm text-bg"
                 : "press min-h-11 rounded-full border border-line bg-surface px-3 text-sm text-ink"
             }
           >
-            {scale.label}
+            {stop.label}
           </button>
         ))}
       </div>
