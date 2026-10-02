@@ -15,9 +15,10 @@ function Chromosome({
         d={`M-4 ${-length} L4 ${length} M4 ${-length} L-4 ${length}`}
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.5"
+        strokeWidth="2.1"
         strokeLinecap="round"
       />
+      <circle r="1.6" fill="currentColor" />
     </g>
   );
 }
@@ -48,10 +49,11 @@ function Chromatid({
 
 export function PhaseGlyph({ phase }: { phase: string }) {
   return (
-    <svg viewBox="0 0 72 72" className="h-14 w-14 text-ink" aria-hidden>
+    <svg viewBox="0 0 72 72" className="phase-glyph h-16 w-16" aria-hidden>
       {phase === "cytokinesis" ? (
         <>
           <ellipse
+            className="cell-envelope"
             cx="24"
             cy="36"
             rx="14"
@@ -61,6 +63,7 @@ export function PhaseGlyph({ phase }: { phase: string }) {
             strokeWidth="1.5"
           />
           <ellipse
+            className="cell-envelope"
             cx="48"
             cy="36"
             rx="14"
@@ -71,8 +74,20 @@ export function PhaseGlyph({ phase }: { phase: string }) {
           />
         </>
       ) : (
-        <circle cx="36" cy="36" r="24" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        <circle className="cell-envelope" cx="36" cy="36" r="24" strokeWidth="1.5" />
       )}
+      {phase === "metaphase" || phase === "anaphase" ? (
+        <g className="spindle">
+          {(phase === "metaphase" ? [26, 36, 46] : [36]).map((y) => (
+            <path
+              key={y}
+              d={`M14 36L${phase === "metaphase" ? 36 : 24} ${y} M58 36L${phase === "metaphase" ? 36 : 48} ${y}`}
+            />
+          ))}
+          <circle cx="14" cy="36" r="1.5" fill="var(--color-muted)" />
+          <circle cx="58" cy="36" r="1.5" fill="var(--color-muted)" />
+        </g>
+      ) : null}
       {phase === "prophase" ? (
         <>
           <Chromosome x={28} y={30} rot={-20} length={7} />

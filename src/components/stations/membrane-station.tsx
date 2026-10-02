@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button, Chip, Note } from "@/components/ui";
 import { cn } from "@/lib/cn";
 
 import { molecules, gates, type Gate } from "@/lib/membrane";
 
 export function MembraneStation() {
+  const id = useId();
   const [cholesterol, setCholesterol] = useState(true);
   const [channel, setChannel] = useState(true);
   const [sugar, setSugar] = useState(true);
@@ -16,7 +17,27 @@ export function MembraneStation() {
   return (
     <div className="grid gap-8">
       <div className="rounded-lg bg-well p-4 text-well-fg sm:p-6">
-        <svg viewBox="0 0 360 210" className="h-auto w-full" aria-hidden>
+        <svg
+          viewBox="0 0 360 210"
+          className="membrane-plate h-auto w-full"
+          role="img"
+          aria-label="Phospholipid bilayer with heads facing the outside and cytosol and tails facing inward; optional cholesterol, channel protein, and glycoprotein"
+        >
+          <defs>
+            <radialGradient id={`${id}-head`} cx="30%" cy="25%">
+              <stop stopColor="var(--color-accent-fg)" />
+              <stop offset="1" stopColor="var(--color-plate)" />
+            </radialGradient>
+          </defs>
+          <rect
+            x="12"
+            y="68"
+            width="336"
+            height="74"
+            rx="8"
+            fill="var(--color-plate)"
+            opacity="0.05"
+          />
           <text x="12" y="22" fill="currentColor" fontSize="12">
             Outside
           </text>
@@ -27,12 +48,16 @@ export function MembraneStation() {
             const x = 36 + i * 40;
             return (
               <g key={i} fill="currentColor" stroke="currentColor">
-                <line x1={x} y1="62" x2={x - 7} y2="96" strokeWidth="1.4" />
-                <line x1={x} y1="62" x2={x + 7} y2="96" strokeWidth="1.4" />
-                <circle cx={x} cy="52" r="10" stroke="none" />
-                <line x1={x} y1="148" x2={x - 7} y2="114" strokeWidth="1.4" />
-                <line x1={x} y1="148" x2={x + 7} y2="114" strokeWidth="1.4" />
-                <circle cx={x} cy="158" r="10" stroke="none" />
+                <path
+                  className="lipid-tail"
+                  d={`M${x - 3} 61L${x - 8} 72L${x - 4} 83L${x - 9} 96 M${x + 3} 61L${x + 7} 73L${x + 4} 86L${x + 8} 97`}
+                />
+                <circle cx={x} cy="52" r="10" stroke="none" fill={`url(#${id}-head)`} />
+                <path
+                  className="lipid-tail"
+                  d={`M${x - 3} 149L${x - 8} 138L${x - 4} 127L${x - 9} 114 M${x + 3} 149L${x + 7} 137L${x + 4} 124L${x + 8} 113`}
+                />
+                <circle cx={x} cy="158" r="10" stroke="none" fill={`url(#${id}-head)`} />
               </g>
             );
           })}
@@ -40,6 +65,7 @@ export function MembraneStation() {
             ? [78, 158, 238].map((x) => (
                 <ellipse
                   key={x}
+                  className="specimen-detail"
                   cx={x}
                   cy="104"
                   rx="5"
@@ -51,7 +77,7 @@ export function MembraneStation() {
               ))
             : null}
           {channel ? (
-            <g>
+            <g className="specimen-detail">
               <rect
                 x="168"
                 y="40"
@@ -71,10 +97,18 @@ export function MembraneStation() {
                 fill="currentColor"
                 opacity="0.35"
               />
+              <path
+                d="M172 48V158 M192 48V158"
+                stroke="currentColor"
+                strokeWidth="2"
+                opacity="0.35"
+              />
             </g>
           ) : null}
           {sugar ? (
-            <g fill="none" stroke="currentColor" strokeWidth="1.4">
+            <g className="specimen-detail" fill="none" stroke="currentColor" strokeWidth="1.4">
+              <rect x="242" y="46" width="16" height="30" rx="7" fill="var(--color-well)" />
+              <path d="M246 52V69 M254 52V69" opacity="0.45" />
               <path d="M250 52 V36" />
               <circle cx="250" cy="30" r="5" fill="currentColor" />
               <path d="M250 30 L262 18" />

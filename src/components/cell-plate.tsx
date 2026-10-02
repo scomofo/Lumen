@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
+import { getOrganelle } from "@/lib/course";
 
 type Mode = "animal" | "plant";
 
@@ -21,19 +22,36 @@ function Part({
 }) {
   return (
     <g data-id={id} data-on={selected === id ? "true" : "false"} onClick={() => onSelect(id)}>
+      <title>{getOrganelle(id)?.name ?? id}</title>
       {children}
     </g>
   );
 }
 
 export function CellPlate({ mode, selected, onSelect }: Props) {
+  const id = useId();
   const plant = mode === "plant";
 
   return (
-    <svg viewBox="0 0 760 520" className="cell-plate h-auto w-full" role="img" aria-label="Cell diagram">
+    <svg
+      viewBox="0 0 760 520"
+      className="cell-plate h-auto w-full"
+      role="img"
+      aria-label={`${plant ? "Plant" : "Animal"} cell schematic; choose a structure using the buttons below`}
+    >
+      <defs>
+        <radialGradient id={`${id}-cytosol`} cx="35%" cy="32%" r="75%">
+          <stop stopColor="var(--color-plate)" stopOpacity="0.22" />
+          <stop offset="1" stopColor="var(--color-plate)" stopOpacity="0.04" />
+        </radialGradient>
+        <pattern id={`${id}-field`} width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="0.7" fill="var(--color-plate)" opacity="0.12" />
+        </pattern>
+      </defs>
+      <rect width="760" height="520" fill={`url(#${id}-field)`} pointerEvents="none" />
       {plant ? (
         <>
-          <rect className="cytosol" x="78" y="58" width="604" height="404" rx="28" />
+          <rect fill={`url(#${id}-cytosol)`} x="78" y="58" width="604" height="404" rx="28" />
           <Part id="wall" selected={selected} onSelect={onSelect}>
             <rect
               x="62"
@@ -46,7 +64,24 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
               strokeWidth="22"
               pointerEvents="stroke"
             />
-            <rect className="line" x="62" y="42" width="636" height="436" rx="36" pointerEvents="none" />
+            <rect
+              className="line"
+              x="62"
+              y="42"
+              width="636"
+              height="436"
+              rx="36"
+              pointerEvents="none"
+            />
+            <rect
+              className="wall-band"
+              x="69"
+              y="49"
+              width="622"
+              height="422"
+              rx="32"
+              pointerEvents="none"
+            />
           </Part>
           <Part id="membrane" selected={selected} onSelect={onSelect}>
             <rect
@@ -60,12 +95,20 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
               strokeWidth="18"
               pointerEvents="stroke"
             />
-            <rect className="line" x="78" y="58" width="604" height="404" rx="28" pointerEvents="none" />
+            <rect
+              className="line"
+              x="78"
+              y="58"
+              width="604"
+              height="404"
+              rx="28"
+              pointerEvents="none"
+            />
           </Part>
         </>
       ) : (
         <>
-          <ellipse className="cytosol" cx="380" cy="260" rx="292" ry="196" />
+          <ellipse fill={`url(#${id}-cytosol)`} cx="380" cy="260" rx="292" ry="196" />
           <Part id="membrane" selected={selected} onSelect={onSelect}>
             <ellipse
               cx="380"
@@ -78,15 +121,23 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
               pointerEvents="stroke"
             />
             <ellipse className="line" cx="380" cy="260" rx="292" ry="196" pointerEvents="none" />
+            <ellipse
+              className="membrane-inner"
+              cx="380"
+              cy="260"
+              rx="286"
+              ry="190"
+              pointerEvents="none"
+            />
           </Part>
         </>
       )}
 
       <Part id="cytoskeleton" selected={selected} onSelect={onSelect}>
-        <rect x="400" y="400" width="230" height="50" fill="transparent" />
-        <path className="line" d="M410 418 C 490 398, 540 446, 640 420" />
-        <path className="line" d="M418 432 C 500 414, 548 458, 632 434" />
-        <path className="line" d="M426 446 C 508 430, 556 470, 620 448" />
+        <rect x="370" y="392" width="160" height="46" fill="transparent" />
+        <path className="line" d="M370 400 C430 376, 466 432, 550 402" />
+        <path className="line" d="M376 414 C436 392, 470 440, 534 416" />
+        <path className="line" d="M382 428 C440 410, 474 450, 516 432" />
       </Part>
 
       {plant ? (
@@ -104,6 +155,20 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
       <Part id="nucleus" selected={selected} onSelect={onSelect}>
         <circle className="ghost" cx="268" cy="252" r="78" />
         <circle className="line" cx="268" cy="252" r="70" />
+        <g className="chromatin" pointerEvents="none">
+          <path d="M224 232 C212 216, 240 204, 252 223 S258 255, 238 262 S215 287, 242 299" />
+          <path d="M306 274 C328 263, 310 299, 279 299 S257 279, 274 275" />
+          <path d="M261 195 C279 203, 277 220, 258 223" />
+        </g>
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+          <path
+            key={angle}
+            d="M264 176H272"
+            transform={`rotate(${angle} 268 252)`}
+            className="nuclear-pore"
+            pointerEvents="none"
+          />
+        ))}
       </Part>
 
       <Part id="nucleolus" selected={selected} onSelect={onSelect}>
@@ -143,22 +208,29 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
       <Part id="golgi" selected={selected} onSelect={onSelect}>
         <rect x="430" y="196" width="120" height="100" fill="transparent" />
         <g transform="translate(488 246)">
-          <path className="line" d="M-46 -28 C -8 -42, 22 -36, 50 -20" />
-          <path className="line" d="M-42 -12 C -6 -24, 24 -18, 46 -4" />
-          <path className="line" d="M-38 4 C -4 -6, 26 0, 42 12" />
-          <path className="line" d="M-34 18 C -2 10, 24 16, 38 26" />
+          <path className="cisterna" d="M-46 -28 C -8 -42, 22 -36, 50 -20" />
+          <path className="cisterna" d="M-42 -12 C -6 -24, 24 -18, 46 -4" />
+          <path className="cisterna" d="M-38 4 C -4 -6, 26 0, 42 12" />
+          <path className="cisterna" d="M-34 18 C -2 10, 24 16, 38 26" />
+          <circle className="ghost" cx="60" cy="4" r="5" />
+          <circle className="ghost" cx="50" cy="30" r="4" />
         </g>
       </Part>
 
       <Part id="mitochondrion" selected={selected} onSelect={onSelect}>
         <g transform="translate(575 168) rotate(-16)">
           <ellipse className="ghost" cx="0" cy="0" rx="48" ry="18" />
-          <path className="line" d="M-22 0 H-8 M-2 -8 Q 8 0 -2 8 M14 -7 Q 24 0 14 7" />
+          <ellipse className="membrane-inner" rx="43" ry="13" />
+          <path
+            className="crista"
+            d="M-32 -8 L-24 6 L-16 -7 L-8 8 L0 -8 L8 7 L16 -7 L24 6 L31 -7"
+          />
         </g>
         {plant ? null : (
           <g transform="translate(548 360) rotate(24)">
             <ellipse className="ghost" cx="0" cy="0" rx="42" ry="16" />
-            <path className="line" d="M-18 0 H-6 M2 -7 Q 12 0 2 7 M16 0 H24" />
+            <ellipse className="membrane-inner" rx="37" ry="11" />
+            <path className="crista" d="M-26 -6 L-18 6 L-10 -6 L-2 7 L6 -7 L14 6 L22 -5" />
           </g>
         )}
       </Part>
@@ -180,7 +252,15 @@ export function CellPlate({ mode, selected, onSelect }: Props) {
           </Part>
           <Part id="centriole" selected={selected} onSelect={onSelect}>
             <circle cx="196" cy="150" r="26" fill="transparent" />
-            <rect className="ghost" x="176" y="146" width="34" height="11" rx="3" transform="rotate(-28 193 151)" />
+            <rect
+              className="ghost"
+              x="176"
+              y="146"
+              width="34"
+              height="11"
+              rx="3"
+              transform="rotate(-28 193 151)"
+            />
             <rect className="ghost" x="190" y="132" width="11" height="34" rx="3" />
           </Part>
         </>
