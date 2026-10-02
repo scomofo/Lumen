@@ -112,7 +112,7 @@
 }
 
 .cell-plate .ghost {
-  fill: color-mix(in oklab, currentColor 14%, transparent);
+  fill: color-mix(in oklab, currentColor 20%, transparent);
   stroke: currentColor;
   stroke-width: 1.75;
 }
@@ -124,10 +124,83 @@
 
 .cell-plate g[data-id] {
   cursor: pointer;
+  transition:
+    color 180ms ease,
+    filter 180ms ease;
 }
 
 .cell-plate [data-on="true"] {
   color: var(--color-accent-fg);
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-plate) 25%, transparent));
+}
+.cell-plate .membrane-inner {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.5;
+}
+.cell-plate .wall-band {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6;
+  opacity: 0.2;
+}
+.cell-plate .chromatin {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.38;
+  stroke-linecap: round;
+}
+.cell-plate .nuclear-pore {
+  stroke: var(--color-well);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cell-plate .cisterna {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.cell-plate .crista {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.specimen-detail {
+  animation: specimen-reveal 220ms ease-out;
+}
+@keyframes specimen-reveal {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.phase-glyph {
+  color: var(--color-accent);
+}
+.phase-glyph .cell-envelope {
+  fill: color-mix(in srgb, var(--color-plate) 30%, transparent);
+  stroke: var(--color-accent);
+}
+.phase-glyph .spindle {
+  fill: none;
+  stroke: var(--color-muted);
+  stroke-width: 0.6;
+  opacity: 0.5;
+}
+.membrane-plate {
+  color: var(--color-plate);
+}
+.membrane-plate .lipid-tail {
+  stroke: var(--color-plate);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.6;
 }
 
 .range {
@@ -137,6 +210,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .cell-plate g[data-id],
+  .press {
+    transition: none;
+  }
+  .specimen-detail {
+    animation: none;
+  }
   .press:active:not(:disabled) {
     scale: 1;
   }
