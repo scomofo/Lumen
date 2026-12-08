@@ -1,17 +1,8 @@
 # Lumen
 
-A visual atlas of cell biology: seven short lessons, each built around a
-working model of the thing it teaches. Read a little, then work the model —
-place things on a scale ruler, sort traits between two cell plans, decide
-which molecules may cross a membrane, trace a protein out of a cell, order
-the stages of respiration and of mitosis, build an mRNA strand base by base.
-Each lesson ends with a three-question check; answer all three correctly and
-the pass is saved in your browser.
+Lumen is a visual atlas of cell biology: seven short lessons, and each one is built around a working model of the thing it teaches. You read a little, then you work the model — place things on a scale ruler, sort traits between two cell plans, decide which molecules may cross a membrane, trace a protein out of a cell, put the stages of respiration and of mitosis in order, build an mRNA strand base by base. Each lesson ends with a three-question check. Get all three right and the pass is saved in your browser.
 
-React 19 + TanStack Start. All lesson text, questions and model data live in
-`src/lib/course.ts` (and `src/lib/membrane.ts` for the membrane model).
-Progress is a small zustand store persisted to `localStorage`
-(`lumen-progress-v1`) — no account, no database.
+It's React 19 + TanStack Start. All the lesson text, questions and model data live in `src/lib/course.ts` (and `src/lib/membrane.ts` for the membrane model). Progress is a small zustand store saved to `localStorage` (`lumen-progress-v1`) — no account, no database.
 
 ## Run it
 
@@ -20,11 +11,7 @@ npm ci
 npm run dev   # Vite dev server, port 5173 by default
 ```
 
-Development defaults to 5173 and the built preview to 4173, each with
-automatic fallback to an available port. Configure with `DEV_PORT` / `PORT`
-(dev), `PREVIEW_PORT` / `PORT` (preview), or `npm run dev -- --port 5300`.
-Use the URL Vite actually reports. See `AGENTS.project.md` and
-`docs/dev-launcher.md` for the launch contract.
+The dev server defaults to 5173 and the built preview to 4173, and each falls back to an available port if its first choice is taken. You can set the ports with `DEV_PORT` / `PORT` (dev), `PREVIEW_PORT` / `PORT` (preview), or `npm run dev -- --port 5300`. Use whichever URL Vite actually reports. The launch contract is in `AGENTS.project.md` and `docs/dev-launcher.md`.
 
 ## The seven stations
 
@@ -38,31 +25,17 @@ Use the URL Vite actually reports. See `AGENTS.project.md` and
 | 06 | **Information** — gene to protein | Build the mRNA from a template DNA strand (A–U, T–A, C–G, G–C), then choose the peptide it codes for from a codon table |
 | 07 | **Division** — copying, then splitting | Order the phases of mitosis, matching phase drawings (chromosomes only) to the sentence that describes each |
 
-The home page is the atlas itself: the organelle plate in free-explore mode,
-the station list with each check's status, a Continue link to the first
-unfinished station, and a reset for saved progress.
+The home page is the atlas itself: the organelle plate in free-explore mode, the station list with each check's status, a Continue link to the first unfinished station, and a reset for saved progress.
 
 ## How a lesson is put together
 
-Every lesson follows the same shape (`src/routes/lesson.$id.tsx`):
+Every lesson has the same shape (`src/routes/lesson.$id.tsx`):
 
-1. **Header** — the lede (what this is and why it matters) beside the body
-   text (the actual biology, kept short and specific: 70S vs 80S ribosomes,
-   cholesterol buffering membrane fluidity, surface-to-volume as the reason
-   cells stay small).
-2. **Station** — the interactive model described above, drawn with the
-   lesson's own figures (`cell-art.tsx`, `cell-plate.tsx`,
-   `membrane-plate.tsx`, `lesson-figures.tsx`).
-3. **Knowledge check** — three multiple-choice questions, each with a "why"
-   that explains the answer, right or wrong. All three correct passes the
-   check; anything less tells you the plate and the bench are still there
-   for another look. Passes are recorded per lesson in the browser.
+1. **Header** — the lede (what this is and why it matters) beside the body text (the actual biology, kept short and specific: 70S vs 80S ribosomes, cholesterol buffering membrane fluidity, surface-to-volume as the reason cells stay small).
+2. **Station** — the interactive model described above, drawn with the lesson's own figures (`cell-art.tsx`, `cell-plate.tsx`, `membrane-plate.tsx`, `lesson-figures.tsx`).
+3. **Knowledge check** — three multiple-choice questions, each with a "why" that explains the answer, right or wrong. All three correct passes the check; anything less tells you the plate and the bench are still there for another look. Passes are recorded per lesson in the browser.
 
-The wording is careful about scope: results are labelled *knowledge checks*,
-not demonstrated skill, and known simplifications are corrected in the text
-itself (water crosses directly *and* via aquaporins; mammalian mitochondrial
-ribosomes are 55S, not 70S). `docs/curriculum-corrections.md` records the
-October 2026 correction pass and the reasoning behind edits like these.
+The wording is careful about scope. Results are labelled *knowledge checks*, not demonstrated skill, and known simplifications are corrected in the text itself (water crosses directly *and* via aquaporins; mammalian mitochondrial ribosomes are 55S, not 70S). `docs/curriculum-corrections.md` records the October 2026 correction pass and the reasoning behind edits like these.
 
 ## Files
 
@@ -94,9 +67,7 @@ docs/
 scripts/                    Dev launcher, preview and check tools (shared scaffold)
 ```
 
-The `src/lib/auth`, `src/lib/app-data` and most of `scripts/` are the shared
-App Builder scaffold the project was exported with; the atlas itself runs
-entirely in the browser.
+The `src/lib/auth`, `src/lib/app-data` and most of `scripts/` are the shared App Builder scaffold the project was exported with; the atlas itself runs entirely in the browser.
 
 ## Quality checks
 
@@ -109,13 +80,8 @@ npm run lint        # eslint
 npm run check:auth  # auth-invariant check over the scaffold
 ```
 
-The curriculum test executes the actual TypeScript course modules through
-the installed TypeScript compiler (`scripts/curriculum-loader.mjs`), so the
-lesson data is checked as shipped rather than as a copy. The verification
-recorded for the correction pass — build, typecheck, lint, curriculum tests,
-and desktop/mobile render checks of both the dev server and the built
-output — is in `docs/curriculum-corrections.md`.
+The curriculum test runs the actual TypeScript course modules through the installed TypeScript compiler (`scripts/curriculum-loader.mjs`), so the lesson data is checked as shipped, not as a copy. The verification recorded for the correction pass — build, typecheck, lint, curriculum tests, and desktop/mobile render checks of both the dev server and the built output — is in `docs/curriculum-corrections.md`.
 
 ---
 
-Exported from a Grok App Builder project.
+This project started as a Grok App Builder export.
