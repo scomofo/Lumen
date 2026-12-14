@@ -53,7 +53,7 @@ function LessonPage() {
         <div className="lesson-station">
           <Station id={lesson.id} />
         </div>
-        <LessonCheck lessonId={lesson.id} />
+        <LessonCheck key={lesson.id} lessonId={lesson.id} />
         <nav className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-6">
           {previous ? (
             <Link
